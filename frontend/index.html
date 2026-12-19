@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMM DEX — Demo Swap &amp; Liquidity dApp</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#0b0e14; color:#e6e6e6; margin:0; padding:24px; }
+  .card { max-width:560px; margin:0 auto; background:#141926; border:1px solid #232a3d; border-radius:14px; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; } p.sub { color:#9aa4b2; margin:0 0 18px; font-size:14px; }
+  h2 { font-size:15px; margin:22px 0 4px; border-top:1px solid #1d2436; padding-top:16px; }
+  label { display:block; font-size:13px; color:#9aa4b2; margin:14px 0 6px; }
+  input, select { width:100%; box-sizing:border-box; padding:10px; border-radius:8px; border:1px solid #2b3448; background:#0b0e14; color:#e6e6e6; }
+  button { margin-top:12px; width:100%; padding:11px; border:0; border-radius:8px; background:#f97316; color:#111; font-weight:700; cursor:pointer; }
+  button.secondary { background:#232a3d; color:#e6e6e6; }
+  .row { display:flex; gap:10px; } .row button { flex:1; }
+  .stat { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #1d2436; font-size:14px; }
+  #status { margin-top:14px; font-size:13px; color:#9aa4b2; white-space:pre-wrap; word-break:break-word; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>AMM DEX — Demo Swap &amp; Liquidity</h1>
+  <p class="sub">Uniswap V2-style constant-product AMM (x·y=k, 0.3% fee). Swap tokens and provide liquidity against the AMMPair contracts from this repo.</p>
+
+  <button id="connect">Connect MetaMask</button>
+  <div id="account" style="font-size:13px;color:#9aa4b2;margin-top:8px;">Not connected</div>
+
+  <label>AMMFactory address (optional — resolves the pair for you)</label>
+  <input id="factoryAddr" placeholder="0x...">
+  <label>Token A address</label>
+  <input id="tokenAAddr" placeholder="0x...">
+  <label>Token B address</label>
+  <input id="tokenBAddr" placeholder="0x...">
+  <button class="secondary" id="loadViaFactory">Load pair via factory</button>
+
+  <label>AMMPair address (or paste directly)</label>
+  <input id="pairAddr" placeholder="0x...">
+
+  <div class="stat"><span>Pair</span><b id="pairShown">—</b></div>
+  <div class="stat"><span>Reserve token0</span><b id="reserve0">—</b></div>
+  <div class="stat"><span>Reserve token1</span><b id="reserve1">—</b></div>
+  <div class="stat"><span>Price</span><b id="price">—</b></div>
+  <div class="stat"><span>Your LP balance</span><b id="lpBal">—</b></div>
+  <div class="stat"><span>Your token0 balance</span><b id="bal0">—</b></div>
+  <div class="stat"><span>Your token1 balance</span><b id="bal1">—</b></div>
+  <button class="secondary" id="refresh">Refresh pool</button>
+
+  <h2>Swap</h2>
+  <label>Direction</label>
+  <select id="swapDir">
+    <option value="0to1">token0 → token1</option>
+    <option value="1to0">token1 → token0</option>
+  </select>
+  <label>Amount in</label>
+  <input id="swapIn" type="number" min="0" step="any" placeholder="e.g. 10">
+  <div class="stat"><span>Estimated out (after 0.3% fee)</span><b id="swapOut">—</b></div>
+  <button id="quote">Get quote</button>
+  <button id="swap">Swap (min out = 99% of quote)</button>
+
+  <h2>Liquidity</h2>
+  <label>Amount of token0</label>
+  <input id="liq0" type="number" min="0" step="any" placeholder="e.g. 100">
+  <label>Amount of token1</label>
+  <input id="liq1" type="number" min="0" step="any" placeholder="e.g. 400">
+  <button id="addLiq">Add liquidity</button>
+  <label>LP tokens to remove</label>
+  <input id="liqRemove" type="number" min="0" step="any" placeholder="e.g. 50">
+  <button class="secondary" id="removeLiq">Remove liquidity</button>
+
+  <div id="status">Demo front-end for a testnet deployment. Deploy the contracts (Remix, Sepolia / BNB Testnet / Base Sepolia), paste the addresses, connect, and trade. No real funds — testnet only.</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.0/dist/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

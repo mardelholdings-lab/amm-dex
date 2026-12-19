@@ -41,6 +41,17 @@ swapping in 100 token0 returns exactly
 `373945114709007938988` wei of token1 (≈ 373.945), moves reserves to
 1,600 / 5,626.05, and increases `k`.
 
+## Demo front-end (`frontend/`)
+A working AMM dApp UI for the pair contracts: MetaMask connect, pair
+resolution via the factory (`getPair`) or a pasted pair address, live
+reserves and spot price, a swap panel with `getAmountOut` quotes
+(min-out set to 99% of the quote), and a liquidity panel — add both
+tokens with automatic approvals, remove by LP amount, LP balance shown.
+Static HTML + ethers v6 — open `frontend/index.html`, deploy the factory
+and a pair on a testnet (Sepolia / BNB Testnet / Base Sepolia), paste the
+addresses, and trade. Testnet demo only — paste your own deployed
+addresses; no real funds.
+
 ## Run the tests
 
 ```bash
@@ -82,4 +93,5 @@ Deliberately simplified versus production Uniswap V2 — stated plainly:
 - [x] Compile clean, solc 0.8.20
 - [x] Tested Dec 19, 2026 — 28/28 pass
 - [x] Published to GitHub Dec 19, 2026
+- [x] Demo front-end (MetaMask swap + liquidity UI) added Dec 19, 2026
 - [ ] Testnet deployment — owner's wallet step
