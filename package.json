@@ -1,0 +1,1 @@
+{"description":"Uniswap V2-style constant-product AMM: factory + pair (LP token, 0.3% fee swaps, TWAP accumulator), Solidity ^0.8.20","devDependencies":{"ethers":"^6.13.0","ganache":"^7.9.2","solc":"0.8.20"},"name":"amm-dex","private":true,"scripts":{"test":"node test/run-tests.js"},"version":"1.0.0"}
